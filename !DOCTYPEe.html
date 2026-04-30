@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dinesh ❤️ Malathi Wedding</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin:0;
+  font-family:'Poppins', sans-serif;
+  background:linear-gradient(135deg,#1c1c1c,#3b2f2f);
+  color:white;
+}
+
+/* HERO */
+.hero {
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  background:url('photo1.jpg') center/cover no-repeat;
+  position:relative;
+}
+
+.hero::after {
+  content:'';
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.6);
+  top:0;
+  left:0;
+}
+
+.hero-content {
+  position:relative;
+  z-index:2;
+  backdrop-filter: blur(10px);
+  background:rgba(255,255,255,0.1);
+  padding:40px;
+  border-radius:20px;
+}
+
+h1 {
+  font-family:'Great Vibes', cursive;
+  font-size:50px;
+}
+
+h2 {
+  color:#ffd700;
+}
+
+button {
+  padding:12px 20px;
+  border:none;
+  border-radius:25px;
+  background:#ffd700;
+  color:black;
+  cursor:pointer;
+  margin-top:15px;
+}
+
+/* COUNTDOWN */
+.countdown {
+  font-size:22px;
+  margin-top:10px;
+}
+
+/* STORY SECTION */
+.section {
+  padding:60px 20px;
+  text-align:center;
+}
+
+.gallery {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+.gallery img {
+  width:250px;
+  margin:10px;
+  border-radius:15px;
+  transition:0.3s;
+}
+.gallery img:hover {
+  transform:scale(1.1);
+}
+
+/* TIMELINE */
+.timeline {
+  border-left:2px solid #ffd700;
+  max-width:500px;
+  margin:auto;
+  text-align:left;
+}
+.timeline div {
+  margin:20px 0;
+  padding-left:20px;
+}
+
+/* MUSIC BUTTON */
+.music-btn {
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:#ffd700;
+  color:black;
+  border-radius:50%;
+  padding:15px;
+  cursor:pointer;
+}
+
+/* FOOTER */
+footer {
+  text-align:center;
+  padding:20px;
+  background:black;
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="bgMusic" loop>
+  <!-- Replace with your downloaded song -->
+  <source src="soggathangamadi.mp3" type="audio/mpeg">
+</audio>
+
+<div class="music-btn" onclick="toggleMusic()">🎶</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-content">
+    <h2>Wedding Invitation</h2>
+    <h1>Dinesh ❤️ Malathi</h1>
+    <p>We invite you with love</p>
+    <h2>June 17, 2026</h2>
+    <p>Kanaga Balaji Mandapam, Puliangudi</p>
+
+    <div class="countdown" id="countdown"></div>
+
+    <button onclick="scrollDown()">View Details ↓</button>
+  </div>
+</div>
+
+<!-- STORY -->
+<div class="section">
+  <h2>Our Story ❤️</h2>
+  <p>From friendship to forever… a journey filled with love.</p>
+
+  <div class="gallery">
+    <img src="photo1.jpg">
+    <img src="photo2.jpg">
+    <img src="photo3.jpg">
+  </div>
+</div>
+
+<!-- TIMELINE -->
+<div class="section">
+  <h2>Wedding Events</h2>
+
+  <div class="timeline">
+    <div>💛 Engagement – June 15</div>
+    <div>💛 Mehendi – June 16</div>
+    <div>💛 Wedding – June 17</div>
+  </div>
+</div>
+
+<!-- VENUE -->
+<div class="section">
+  <h2>📍 Venue</h2>
+  <p>Kanaga Balaji Mandapam, Puliangudi</p>
+
+  <a href="https://maps.app.goo.gl/nCRyBUdgmXLWvLhr5" target="_blank">
+    <button>Open Location</button>
+  </a>
+</div>
+
+<!-- RSVP -->
+<div class="section">
+  <h2>💌 RSVP</h2>
+
+  <a href="https://wa.me/?text=I%20will%20attend%20Dinesh%20Wedding">
+    <button>✅ Attending</button>
+  </a>
+
+  <a href="https://wa.me/?text=Sorry%20cannot%20attend">
+    <button>❌ Not Attending</button>
+  </a>
+</div>
+
+<footer>
+  <h3>With Love 💖</h3>
+  <p>Dinesh & Malathi</p>
+</footer>
+
+<script>
+// COUNTDOWN
+var date = new Date("June 17, 2026 00:00:00").getTime();
+
+setInterval(() => {
+  var now = new Date().getTime();
+  var d = date - now;
+
+  var days = Math.floor(d/(1000*60*60*24));
+  var hrs = Math.floor((d%(1000*60*60*24))/(1000*60*60));
+  var min = Math.floor((d%(1000*60*60))/(1000*60));
+  var sec = Math.floor((d%(1000*60))/1000);
+
+  document.getElementById("countdown").innerHTML =
+    days+"d "+hrs+"h "+min+"m "+sec+"s";
+},1000);
+
+// SCROLL
+function scrollDown(){
+  window.scrollBy({top:window.innerHeight, behavior:'smooth'});
+}
+
+// MUSIC
+var music = document.getElementById("bgMusic");
+
+function toggleMusic(){
+  if(music.paused){
+    music.play();
+  } else {
+    music.pause();
+  }
+}
+</script>
+
+</body>
+</html>
